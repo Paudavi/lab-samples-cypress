@@ -1,15 +1,26 @@
 import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
+import { loginPage, samplesPage } from "../pages";
 
 Given("I am on the sign in page", () => {
-    cy.visit("/");
+    loginPage.visit();
 });
 
 When("I sign in as {string} with password {string}", (email: string, password: string) => {
-    cy.get('[data-testid="login-email"]').type(email);
-    cy.get('[data-testid="login-password"]').type(password);
-    cy.get('[data-testid="login-submit"]').click();
+    loginPage.signIn(email, password);
 });
 
 Then("the header should show {string}", (email: string) => {
-    cy.get('[data-testid="user-email"]').should("have.text", email);
-})
+    samplesPage.header.userEmail().should("have.text", email);
+});
+
+When("I sign out", () => {
+    samplesPage.header.logout();
+});
+
+Then("I should see the samples page", () => {
+    samplesPage.table.self().should("be.visible");
+});
+
+Then("I should see the sign in page", () => {
+    loginPage.form().should("be.visible");
+});

@@ -4,5 +4,8 @@
     ],
     "cucumber.glue": [
         "cypress/support/step_definitions/**/*.ts"
+    ],
+    "cSpell.words": [
+        "testid"
     ]
 }
