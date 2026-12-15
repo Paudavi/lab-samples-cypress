@@ -12,6 +12,9 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "http-server": "^14.1.1"
+    "@types/node": "^26.6.12",
+    "cypress": "^16.6.0",
+    "http-server": "^14.1.1",
+    "typescript": "^7.0.2"
   }
 }
