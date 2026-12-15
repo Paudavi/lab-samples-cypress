@@ -1,0 +1,10 @@
+[
+  { "id": "S-001", "name": "Antibody A lot 12", "instrument": "ORBITRAP", "massDa": 148235.5, "status": "Processed" },
+  { "id": "S-002", "name": "Insulin control", "instrument": "Q-TOF", "massDa": 5807.6, "status": "Processed" },
+  { "id": "S-003", "name": "Antibody B lot 3", "instrument": "ORBITRAP", "massDa": 147912.25, "status": "Queued" },
+  { "id": "S-004", "name": "Glycan panel", "instrument": "TIMSTOF", "massDa": 2350.9, "status": "Failed" },
+  { "id": "S-005", "name": "Peptide map digest", "instrument": "Q-TOF", "massDa": 52310.25, "status": "Processed" },
+  { "id": "S-006", "name": "Oligo standard", "instrument": "TIMSTOF", "massDa": 6612.4, "status": "Processed" },
+  { "id": "S-007", "name": "Biosimilar candidate", "instrument": "ORBITRAP", "massDa": 149002.75, "status": "Queued" },
+  { "id": "S-008", "name": "BSA reference", "instrument": "Q-TOF", "massDa": 66430.1, "status": "Processed" }
+]
