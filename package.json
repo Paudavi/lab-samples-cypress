@@ -12,9 +12,16 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
     "@types/node": "^26.6.12",
     "cypress": "^16.6.0",
+    "esbuild": "^0.28.2",
     "http-server": "^14.1.1",
     "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "cypress@16.6.0": true,
+    "esbuild@0.28.2": true
   }
 }
