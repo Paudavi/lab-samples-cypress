@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "app": "http-server app -p 3000 -c-1 -s"
+    "app": "node server/server.js"
   },
   "keywords": [],
   "author": "",
@@ -17,7 +17,6 @@
     "@types/node": "^26.6.12",
     "cypress": "^16.6.0",
     "esbuild": "^0.28.2",
-    "http-server": "^14.1.1",
     "typescript": "^7.0.2"
   },
   "allowScripts": {

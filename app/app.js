@@ -2,7 +2,6 @@
 // Plain JavaScript on purpose: Cypress tests the page the browser renders,
 // so the same tests would work if this were written in React.
 
-const PASSWORD = "lab123";
 const ID_PATTERN = /^S-\d{3}$/;
 
 const state = {
@@ -17,8 +16,19 @@ const show = (el) => el.classList.remove("hidden");
 const hide = (el) => el.classList.add("hidden");
 
 // ---------- Session ----------
+// After a successful login the API returns a Bearer token. The app keeps it in sessionStorage
+// and sends it in the Authorization header of every API request.
 function currentUser() {
-  return sessionStorage.getItem("lab-user");
+  return sessionStorage.getItem("lab-token") ? sessionStorage.getItem("lab-user") : null;
+}
+
+function authHeaders() {
+  return { Authorization: `Bearer ${sessionStorage.getItem("lab-token")}` };
+}
+
+function clearSession() {
+  sessionStorage.removeItem("lab-token");
+  sessionStorage.removeItem("lab-user");
 }
 
 function render() {
@@ -40,21 +50,29 @@ function render() {
   loadSamples();
 }
 
-$("login-form").addEventListener("submit", (event) => {
+$("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const email = $("login-email").value.trim();
   const password = $("login-password").value;
-  if (!email.includes("@") || password !== PASSWORD) {
+  const response = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!response.ok) {
     show($("login-error"));
     return;
   }
+  const { token } = await response.json();
   hide($("login-error"));
+  sessionStorage.setItem("lab-token", token);
   sessionStorage.setItem("lab-user", email);
   render();
 });
 
-$("logout").addEventListener("click", () => {
-  sessionStorage.removeItem("lab-user");
+$("logout").addEventListener("click", async () => {
+  await fetch("/api/logout", { method: "POST", headers: authHeaders() });
+  clearSession();
   $("login-email").value = "";
   $("login-password").value = "";
   render();
@@ -67,7 +85,13 @@ async function loadSamples() {
   hide($("samples-table"));
   hide($("empty-state"));
   try {
-    const response = await fetch("api/samples.json", { cache: "no-store" });
+    const response = await fetch("/api/samples", { headers: authHeaders(), cache: "no-store" });
+    if (response.status === 401) {
+      // The token expired or is invalid: back to the sign in page
+      clearSession();
+      render();
+      return;
+    }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.samples = await response.json();
     hide($("loading"));
