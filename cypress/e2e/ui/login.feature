@@ -1,3 +1,4 @@
+@regression
 Feature: Sign in
   As a lab analyst
   I want to sign in
@@ -5,7 +6,8 @@ Feature: Sign in
 
   Background:
     Given I am on the sign in page
-
+  
+  @smoke
   Scenario Outline: Sign in fails with invalid credentials (<case>)
     When I sign in as "<email>" with password "<password>"
     Then I should see the error "Invalid email or password"

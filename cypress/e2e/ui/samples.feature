@@ -1,3 +1,4 @@
+@regression
 Feature: Browse samples
   As a lab analyst
   I want to find samples quickly
@@ -5,7 +6,8 @@ Feature: Browse samples
 
   Background:
     Given I am signed in
-
+  
+  @smoke 
   Scenario: See all samples and the summary
     Then I should see 8 samples in the table
     And the summary should say "8 samples" and "5 processed"

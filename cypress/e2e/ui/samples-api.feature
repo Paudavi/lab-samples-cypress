@@ -1,8 +1,9 @@
-@api
+@api @regression
 Feature: Samples API with Bearer token auth
   The API gives a token on login and asks for it on every request.
   These checks run without opening the page.
 
+  @smoke
   Scenario: Login returns a Bearer token
     When I log in through the API as the "analyst" user
     Then the response status should be 200

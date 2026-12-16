@@ -1,7 +1,9 @@
+@regression
 Feature: Samples page with a stubbed API
   The page loads samples from the API. Stubbing the response lets us test
   states that are hard to get on a real server: errors, empty lists, exact data.
 
+  @smoke
   Scenario: The page waits for the API and shows the data
     Given the samples API is watched
     When I sign in

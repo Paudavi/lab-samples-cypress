@@ -1,3 +1,4 @@
+@regression
 Feature: Add a sample
   As a lab analyst
   I want to register a new sample
@@ -6,6 +7,7 @@ Feature: Add a sample
   Background:
     Given I am signed in
 
+  @smoke
   Scenario: Add a valid sample
     When I add the sample "S-009" "Calibration mix" on "Q-TOF" with mass "1200"
     Then I should see the success message "Sample S-009 added"

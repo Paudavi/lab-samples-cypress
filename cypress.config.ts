@@ -5,6 +5,8 @@ import { createEsbuildPlugin } from "@badeball/cypress-cucumber-preprocessor/esb
 
 export default defineConfig({
   e2e: {
+    retries: { runMode: 2, openMode: 0 },
+    video: false,
     baseUrl: "http://localhost:3000",
     specPattern: "cypress/e2e/**/*.feature",
     async setupNodeEvents(on, config) {

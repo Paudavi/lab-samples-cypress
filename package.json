@@ -4,8 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "app": "node server/server.js"
+    "app": "node server/server.js",
+    "cy:open": "cypress open",
+    "test": "cypress run --browser chrome",
+    "test:smoke": "cypress run --browser chrome --expose tags=\"@smoke\"",
+    "test:regression": "cypress run --browser chrome --expose tags=\"@regression and not @wip\"",
+    "test:api": "cypress run --browser chrome --expose tags=\"@api\"",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
