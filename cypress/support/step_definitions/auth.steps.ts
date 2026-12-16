@@ -24,3 +24,15 @@ Then("I should see the samples page", () => {
 Then("I should see the sign in page", () => {
     loginPage.form().should("be.visible");
 });
+
+Given("I am signed in", () => {
+    cy.loginByApi();
+});
+
+When("I sign in", () => {
+    cy.loginByUi();
+});
+
+Then("I should see the error {string}", (message: string) => {
+    loginPage.error().should("be.visible").and("have.text", message);
+});

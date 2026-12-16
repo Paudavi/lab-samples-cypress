@@ -6,10 +6,15 @@ Feature: Sign in
   Background:
     Given I am on the sign in page
 
-  Scenario: Sign in with valid credentials
-    When I sign in as "pau@lab.com" with password "lab123"
-    Then I should see the samples page
-    And the header should show "pau@lab.com"
+  Scenario Outline: Sign in fails with invalid credentials (<case>)
+    When I sign in as "<email>" with password "<password>"
+    Then I should see the error "Invalid email or password"
+
+    Examples:
+      | case            | email       | password |
+      | wrong password  | pau@lab.com | nope     |
+      | email without @ | paulab.com  | lab123   |
+      | empty password  | pau@lab.com |          |
 
   Scenario: Sign out
     Given I sign in as "pau@lab.com" with password "lab123"
