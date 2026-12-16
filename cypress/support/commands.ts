@@ -36,31 +36,41 @@
 //   }
 // }
 import { loginPage, samplesPage } from "./pages";
+import type { UserRole, Users } from "./types";
 
 Cypress.Commands.add("getByTestId", (testId: string) => {
     return cy.get(`[data-testid="${testId}"]`);
 });
 
-Cypress.Commands.add("loginByUi", (email = "pau@lab.com", password = "lab123") => {
-    cy.session(["ui", email, password], () => {
-        loginPage.visit().signIn(email, password);
-        samplesPage.header.userEmail().should("have.text", email);
+Cypress.Commands.add("loginByUi", (role: UserRole = "analyst") => {
+    cy.fixture<Users>("users").then((users) => {
+        const { email, password } = users[role];
+        cy.session(["ui", role], () => {
+            loginPage.visit().signIn(email, password);
+            samplesPage.header.userEmail().should("have.text", email);
+        })
     });
     cy.visit("/");
 });
 
-Cypress.Commands.add("getToken", (email = "pau@lab.com", password= "lab123") => {
-    return cy.request("POST", "/api/login", {email, password}).its("body.token");
+Cypress.Commands.add("getToken", (role: UserRole = "analyst") => {
+    return cy.fixture<Users>("users").then((users) => {
+        const { email, password } = users[role];
+        return cy.request("POST", "/api/login", { email, password }).its("body.token");
+    });
 });
 
-Cypress.Commands.add("loginByApi", (email = "pau@lab.com", password= "lab123") => {
-    cy.getToken(email, password).then((token) => {
-        cy.visit("/", {
-            onBeforeLoad(window) {
-                window.sessionStorage.setItem("lab-token", token);
-                window.sessionStorage.setItem("lab-user", email);
-            },
+Cypress.Commands.add("loginByApi", (role: UserRole = "analyst") => {
+    cy.fixture<Users>("users").then((users) => {
+        const { email } = users[role];
+        cy.getToken(role).then((token) => {
+            cy.visit("/", {
+                onBeforeLoad(win) {
+                    win.sessionStorage.setItem("lab-token", token);
+                    win.sessionStorage.setItem("lab-user", email);
+                },
+            });
         });
+        samplesPage.header.userEmail().should("have.text", email);
     });
-    samplesPage.header.userEmail().should("have.text", email);
 });

@@ -12,6 +12,11 @@ Feature: Add a sample
     And I should see 9 samples in the table
     And the sample "S-009" should have the status "Queued"
 
+  Scenario: Add a prepared sample
+    When I add the "calibration-mix" sample
+    Then I should see the success message "Sample S-009 added"
+    And the sample "S-009" should have the instrument "Q-TOF"
+
   Scenario Outline: Invalid samples are rejected (<case>)
     When I add the sample "<id>" "<name>" on "<instrument>" with mass "<mass>"
     Then I should see the form error "<error>"

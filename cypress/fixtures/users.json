@@ -1,0 +1,14 @@
+{
+    "analyst": {
+        "email": "pau@lab.com",
+        "password": "lab123"
+    },
+    "reviewer": {
+        "email": "lucas@lab.com",
+        "password": "lab123"
+    },
+    "intruder": {
+        "email": "intruder@lab.com",
+        "password": "guess"
+    }
+}

@@ -39,3 +39,8 @@ Feature: Browse samples
   Scenario: Switch the mass unit from Da to kDa
     When I switch the mass unit
     Then the sample "S-001" should have a mass of "148.236 kDa"
+
+  Scenario: A reviewer sees the same samples
+    Given I am signed in as the "reviewer" user
+    Then I should see 8 samples in the table
+    And the header should show the "reviewer" user's email

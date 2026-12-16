@@ -62,3 +62,7 @@ Then("I should see the success message {string}", (message: string) => {
 Then("I should see the form error {string}", (message: string) => {
     form.error().should("be.visible").and("have.text", message);
 });
+
+Then("the sample {string} should have the instrument {string}", (id: string, instrument: string) => {
+    table.cell(id, "instrument").should("have.text", instrument);
+});
