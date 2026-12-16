@@ -21,13 +21,12 @@ jobs:
       - run: npm ci
       - run: npx cypress install
       - run: npm run typecheck
+      - name: Start the app
+        run: |
+          npm run app &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -sf http://127.0.0.1:3000 > /dev/null
       - name: Run Cypress (${{ matrix.suite }})
-        uses: cypress-io/github-action@v6
-        with:
-          install: false
-          start: npm run app
-          wait-on: "http://localhost:3000"
-          command: npm run test:${{ matrix.suite }}
+        run: npm run test:${{ matrix.suite }}
       - name: Upload report and screenshots
         if: always()
         uses: actions/upload-artifact@v4
