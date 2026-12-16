@@ -1,0 +1,16 @@
+[
+    {
+        "id": "S-101",
+        "name": "Fixture antibody",
+        "instrument": "ORBITRAP",
+        "massDa": 150000,
+        "status": "Processed"
+    },
+    {
+        "id": "S-102",
+        "name": "Fixture peptide",
+        "instrument": "Q-TOF",
+        "massDa": 1234.5,
+        "status": "Queued"
+    }
+]
