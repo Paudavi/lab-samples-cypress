@@ -16,9 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
+      - run: npx cypress install
       - run: npm run typecheck
       - name: Run Cypress (${{ matrix.suite }})
         uses: cypress-io/github-action@v6
