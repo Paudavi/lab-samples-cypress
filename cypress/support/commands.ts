@@ -35,3 +35,32 @@
 //     }
 //   }
 // }
+import { loginPage, samplesPage } from "./pages";
+
+Cypress.Commands.add("getByTestId", (testId: string) => {
+    return cy.get(`[data-testid="${testId}"]`);
+});
+
+Cypress.Commands.add("loginByUi", (email = "pau@lab.com", password = "lab123") => {
+    cy.session(["ui", email, password], () => {
+        loginPage.visit().signIn(email, password);
+        samplesPage.header.userEmail().should("have.text", email);
+    });
+    cy.visit("/");
+});
+
+Cypress.Commands.add("getToken", (email = "pau@lab.com", password= "lab123") => {
+    return cy.request("POST", "/api/login", {email, password}).its("body.token");
+});
+
+Cypress.Commands.add("loginByApi", (email = "pau@lab.com", password= "lab123") => {
+    cy.getToken(email, password).then((token) => {
+        cy.visit("/", {
+            onBeforeLoad(window) {
+                window.sessionStorage.setItem("lab-token", token);
+                window.sessionStorage.setItem("lab-user", email);
+            },
+        });
+    });
+    samplesPage.header.userEmail().should("have.text", email);
+});
